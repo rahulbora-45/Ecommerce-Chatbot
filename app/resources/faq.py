@@ -24,6 +24,7 @@ def ingest_faq_data(path): ## #####it will ingest the datainto chroma db
     if collection_name_faq  not in [c.name for c in chroma_client.list_collections()]:
         print("Ingesting FAQ data into  Chromadb...")
         collection=chroma_client.get_or_create_collection(## here we are creating collection
+            ####Collections are where you’ll store your embeddings, documents, and any additional metadata.
             name=collection_name_faq,
             embedding_function= ef
             )
