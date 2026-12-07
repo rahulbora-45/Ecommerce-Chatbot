@@ -12,7 +12,7 @@ encoder=HuggingFaceEncoder(
 )
 faq= Route(
     name='faq',
-    utterances=[
+    utterances=[ ## if you chatbot is showing route not detected then add that particular question ot the utterances ,after that you bot will able to identify the route
         "What is the return policy of the products?",
         "Do I get discount with the HDFC credit card?",
         "How can I track my order?",
@@ -32,7 +32,7 @@ sql=Route(
 )
 
 
-router=RouteLayer(encoder=encoder,routes=[faq,sql]) ## in router layer we are supplying the routes and also the encoder
+router=SemanticRouter(encoder=encoder,routes=[faq,sql]) ## in router layer we are supplying the routes and also the encoder
 
 if __name__=="__main__":
     print(router("What is your policy on defective product?").name)

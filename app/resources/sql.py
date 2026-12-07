@@ -47,7 +47,7 @@ For example:
 2. Campus Women Running Shoes: Rs. 1104 (35 percent off), Rating: 4.4 <link>
 3. Campus Women Running Shoes: Rs. 1104 (35 percent off), Rating: 4.4 <link>
 
-"""
+""" 
 
 
 def generate_sql_query(question):
@@ -68,6 +68,7 @@ def generate_sql_query(question):
     )
 
     return chat_completion.choices[0].message.content
+
 
 
 
@@ -113,7 +114,7 @@ def sql_chain(question):
     if response is None:
         return "Sorry, there was a problem executing SQL query"
 
-    context = response.to_dict(orient='records')
+    context = response.to_dict(orient='records') #### orient='records' converts each row  into dictionary.
 
     answer = data_comprehension(question, context)
     return answer
@@ -123,6 +124,7 @@ if __name__ == "__main__":
     # question = "All shoes with rating higher than 4.5 and total number of reviews greater than 500"
     # sql_query = generate_sql_query(question)
     # print(sql_query)
+
     question = "Show top 3 shoes in descending order of rating"
     # question = "Show me 3 running shoes for woman"
     # question = "sfsdfsddsfsf"

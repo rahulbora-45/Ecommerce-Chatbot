@@ -1,5 +1,6 @@
 import streamlit as st
 from router import router
+from sql import sql_chain
 from faq import ingest_faq_data ,faq_chain
 from pathlib import Path
 
@@ -12,6 +13,8 @@ def ask(query):
     route= router(query).name
     if route=='faq':
         return faq_chain(query)
+    elif route == 'sql':
+        return sql_chain(query)
     else:
         return f"Route {route} not implemented yes"
     
@@ -20,7 +23,7 @@ st.title("E commerce chatbot")
 query=st.chat_input("Write your query") ## it will create chat gpt like input box
 
 if "messages"  not in st.session_state:
-    st.session_state["messages"]=[] ##### it is usede to previous state of conversation
+    st.session_state["messages"]=[] ##### it is usede to store the  previous state of conversation
 
 for message  in st.session_state.messages:
     with st.chat_message(message['role']): ##### this will show  role  icon in the UI interface

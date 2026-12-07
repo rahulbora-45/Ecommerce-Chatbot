@@ -20,14 +20,14 @@ ef = embedding_functions.SentenceTransformerEmbeddingFunction(
             model_name='sentence-transformers/all-MiniLM-L6-v2' ### all-MiniLM is default model
         )
 
-def ingest_faq_data(path): ## #####it will ingest the datainto chroma db
+def ingest_faq_data(path): ## #####it will ingest the data into chroma db
     if collection_name_faq  not in [c.name for c in chroma_client.list_collections()]:
         print("Ingesting FAQ data into  Chromadb...")
         collection=chroma_client.get_or_create_collection(## here we are creating collection
             ####Collections are where you’ll store your embeddings, documents, and any additional metadata.
             name=collection_name_faq,
             embedding_function= ef
-            )
+            ) 
         df=pd.read_csv(path)
         docs=df['question'].to_list() ## why we are storing the question and not the answer
         ## we are using  only the questions into the  document part of chromadb (you want to generate embedding for question),
@@ -53,7 +53,7 @@ def get_releveant_qa(query):
     )
     return result
 
-def faq_chain(query): ## it will take query as as input and return you the final answer
+def faq_chain(query): ## it will take query as as input and return your the final answer
     result=get_releveant_qa(query)### from this result we want to form an context and that context i want to give it to llm
     context=''.join([r.get('answer') for r in result['metadatas'][0]])
     answer=generate_answer(query,context)
